@@ -15,6 +15,7 @@ type Talk = {
   meeting?: { platform: Bilingual; id: string; url: string };
   papers: { title: string; citation: string; url: string }[];
   partner?: { name: Bilingual; url: string };
+  completed?: boolean;
   recordingUrl?: string;
 };
 
@@ -28,6 +29,8 @@ const talks: Talk[] = [{
   id: "rt-01-jian-li",
   date: "2026-12-02",
   startsAt: "2026-12-02T16:00:00+08:00",
+  completed: true,
+  recordingUrl: "https://meeting.tencent.com/crm/KWp5qW8644",
   title: { en: "What Does It Cost to Prepare a Quantum State?", zh: "制备一个量子态，要付出什么代价？" },
   speaker: { en: "Jian Li", zh: "李剑" },
   affiliation: { en: "Center for Theoretical Physics of the Polish Academy of Sciences", zh: "波兰科学院理论物理研究中心" },
@@ -141,13 +144,14 @@ function TalkEntry({ talk, language, past = false }: { talk: Talk; language: Lan
         </a>
       </div>
       <div className="rt-facts">
-        <p className="rt-date"><time dateTime={talk.date}>{displayDate(talk.date, language)}</time></p>
+        <p className="rt-date"><time dateTime={talk.date}>{displayDate(talk.date, language)}</time>
+          {talk.completed && (language === "zh" ? " · 已结束" : " · Completed")}</p>
         <h3 id={talk.id + "-title"}>{talk.title[language]}</h3>
         <p className="rt-speaker">{talk.speaker[language]} <span lang={language === "en" ? "zh-CN" : "en"}>{talk.speaker[language === "en" ? "zh" : "en"]}</span></p>
         <p className="rt-affiliation">{talk.affiliation[language]}</p>
         {talk.startsAt && <LocalTimes start={talk.startsAt} date={talk.date} language={language} />}
         <div className="rt-logistics">
-          {talk.meeting && <p>{talk.meeting.platform[language]} <span aria-hidden="true">·</span> {talk.meeting.id}</p>}
+          {!past && talk.meeting && <p>{talk.meeting.platform[language]} <span aria-hidden="true">·</span> {talk.meeting.id}</p>}
           {!past && !talk.startsAt && <p>{t.timeTba}</p>}
           {talk.partner && <p>{t.cohost}{language === "zh" ? "：" : " "}<a href={talk.partner.url}>{talk.partner.name[language]}</a></p>}
         </div>
@@ -173,11 +177,12 @@ function TalkEntry({ talk, language, past = false }: { talk: Talk; language: Lan
 
 export default function Seminars({ language }: { language: Language }) {
   const t = series[language];
-  // The talk remains upcoming everywhere in the world until its Beijing date has ended.
+  // Confirmed completions go straight into the archive, even on the day of the talk.
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const sorted = [...talks].sort((a, b) => a.date.localeCompare(b.date));
-  const upcoming = sorted.filter(talk => talk.date >= today);
-  const past = sorted.filter(talk => talk.date < today).reverse();
+  const isPast = (talk: Talk) => talk.completed === true || talk.date < today;
+  const upcoming = sorted.filter(talk => !isPast(talk));
+  const past = sorted.filter(isPast).reverse();
   const years = [...new Set(past.map(talk => talk.date.slice(0, 4)))];
 
   return (
