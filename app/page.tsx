@@ -6,6 +6,7 @@ import Seminars from "./Seminars";
 type Language = "en" | "zh";
 type View = "about" | "publications" | "talks" | "seminars" | "cv";
 type LocalizedText = { en: string; zh: string };
+const cvRevision = "20261203";
 
 type Publication = {
   year: string;
@@ -104,12 +105,11 @@ const initialStateTypicality: Publication = {
 };
 
 const nonlinearResponse: Publication = {
-  year: "2024",
-  title: "Nonlinear Response Identities and Bounds for Nonequilibrium Steady States",
+  year: "2026",
+  title: "Predicting nonlinear response to strong perturbations in nonequilibrium kinetic schemes",
   authors: "Ruicheng Bao* & Shiling Liang*",
-  venue: "arXiv:2412.19602",
+  venue: "PNAS, in press",
   href: "https://arxiv.org/abs/2412.19602",
-  note: "Preprint",
   summary: {
     en: "We develop an exact nonlinear response theory for nonequilibrium steady states under finite perturbations. A first-passage connection turns nonlinear response into a scaled linear response and yields universal amplitude and signal-to-noise bounds.",
     zh: "我们建立了适用于有限扰动下非平衡稳态的精确非线性响应理论。通过首达时间的联系，非线性响应可被写成线性响应的缩放形式，并自然导出普适的响应幅度与信噪比界限。",
@@ -265,6 +265,7 @@ const selectedIndependent = [
 const selectedSupervised = [measuringIrreversibility, temporaryReset, timescaleTradeoff, maxwellDemon];
 
 const independentPublications = [
+  nonlinearResponse,
   exactFirstPassageResponse,
   underdampedFRR,
   CPL_response,
@@ -277,7 +278,6 @@ const independentPublications = [
   hierarchicalTimeArrow,
   lindbladianLearning,
   delayedDissipation,
-  nonlinearResponse,
 ];
 
 const supervisedPublications = [
@@ -446,21 +446,21 @@ const copy = {
     profile: "Research profile",
     currentText: "JSPS Research Fellow (DC1)",
     currentMeta:
-      "Department of Physics, Graduate School of Science, The University of Tokyo · Ito Laboratory · Tokyo, Japan · Oct 2024–present",
+      "Department of Physics, Graduate School of Science, The University of Tokyo · Ito Laboratory · Tokyo, Japan · Apr 2025–present",
     phd: "Ph.D. program in Physics",
     phdMeta: "The University of Tokyo · Advisor: Prof. Sosuke Ito · Oct 2024–present",
     ms: "M.S. in Chemical Physics",
     msMeta: "University of Science and Technology of China · Advisor: Prof. Zhonghuai Hou · 2024",
-    bs: "B.S. in Chemistry",
+    bs: "B.S. in Chemical Physics",
     bsMeta: "University of Science and Technology of China · 2021",
     profileText:
-      "Theoretical statistical physics; stochastic thermodynamics; intrinsic timescales; stochastic processes and first-passage phenomena; relaxation, response, inference and optimal control; open quantum systems and quantum thermodynamics.",
+      "Theoretical statistical physicist seeking general principles governing complex nonequilibrium systems, with a particular focus on randomness and timescales. My work spans stochastic thermodynamics, first-passage phenomena, relaxation and response, thermodynamic inference and optimal control, active matter, and open quantum dynamics.",
     cvPublications: "Publications",
     cvPresentations: "Selected presentations",
     service: "Academic activities",
     serviceText: "Referee for Phys. Rev. Lett., Phys. Rev. A, Phys. Rev. B, Phys. Rev. Research, Phys. Rev. E, J. Math. Phys., Physica A, Chaos, and Physics Open; Teaching assistance in statistical mechanics and physical chemistry.",
     contact: "Contact",
-    lastUpdated: "Last updated August 2026",
+    lastUpdated: "Last updated December 3, 2026",
     language: "中文",
   },
   zh: {
@@ -506,7 +506,7 @@ const copy = {
     education: "教育经历",
     profile: "研究方向",
     currentText: "日本学术振兴会特别研究员（DC1）",
-    currentMeta: "东京大学大学院理学系研究科物理学专攻 · 伊藤研究室 · 日本东京 · 2024年10月至今",
+    currentMeta: "东京大学大学院理学系研究科物理学专攻 · 伊藤研究室 · 日本东京 · 2025年4月至今",
     phd: "物理学博士在读",
     phdMeta: "东京大学 · 导师：Sosuke Ito 教授 · 2024年10月至今",
     ms: "化学物理系 · 硕士",
@@ -514,13 +514,13 @@ const copy = {
     bs: "化学物理系 · 学士",
     bsMeta: "中国科学技术大学 · 2021",
     profileText:
-      "理论统计物理、随机热力学、内禀时间尺度、随机过程与首达现象、弛豫、响应、推断与最优控制、开放量子系统与量子热力学。",
+      "我从事理论统计物理研究，关注复杂非平衡系统的一般规律，尤其是随机性与时间尺度在其中的作用。研究方向包括随机热力学、首达现象、弛豫与响应、热力学推断与最优控制、活性物质以及开放量子动力学。",
     cvPublications: "论文",
     cvPresentations: "部分学术展示",
     service: "学术活动",
     serviceText: "PRL, PRA, PRB, PRR, PRE, J. Math. Phys., Physica A, Chaos,等期刊的审稿人; \n统计力学与物理化学课程助教。",
     contact: "联系方式",
-    lastUpdated: "最后更新于2026年8月",
+    lastUpdated: "最后更新于 2026 年 12 月 3 日",
     language: "EN",
   },
 } as const;
@@ -716,43 +716,38 @@ export default function Home() {
             </aside>
           </section>
 
-          {language === "en" ? (
-  <section className="news-section page-shell">
-    <p className="news-label">News</p>
-
-    <ul className="news-list">
-      <li>
-        <time>2026.02.18</time>
-        <p>
-          My sole-authored paper,{" "}
-          <a
-            href="https://doi.org/10.1103/wgr5-lb6b"
-            target="_blank"
-            rel="noreferrer"
-          >
-            “Initial-State Typicality in Quantum Relaxation”
-          </a>
-          , is now online in <em>Physical Review Letters</em>.
-        </p>
-      </li>
-
-      <li>
-        <time>2025.10.09</time>
-        <p>
-          Our work,{" "}
-          <a
-            href="https://doi.org/10.1103/g94p-7421"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Accelerating Quantum Relaxation via Temporary Reset: A Mpemba-Inspired Approach
-          </a>{" "}
-          appeared in <em>Physical Review Letters</em>.
-        </p>
-      </li>
-    </ul>
-  </section>
-) : null}
+          <section id="news" className="news-section page-shell" aria-labelledby="news-heading">
+            <p id="news-heading" className="news-label">{language === "en" ? "News" : "动态"}</p>
+            <ul className="news-list">
+              <li>
+                <time dateTime="2026-12-03">2026.12.03</time>
+                <p>
+                  {language === "en" ? "Our paper “" : "我们的论文《"}
+                  <a href={nonlinearResponse.href} target="_blank" rel="noreferrer">{nonlinearResponse.title}</a>
+                  {language === "en" ? "” has been accepted for publication in " : "》已被 "}
+                  <em>PNAS</em>{language === "en" ? "." : " 正式接收。"}
+                </p>
+              </li>
+              <li>
+                <time dateTime="2026-02-18">2026.02.18</time>
+                <p>
+                  {language === "en" ? "My sole-authored paper “" : "我的独著论文《"}
+                  <a href={initialStateTypicality.href} target="_blank" rel="noreferrer">{initialStateTypicality.title}</a>
+                  {language === "en" ? "” is now online in " : "》已在 "}
+                  <em>Physical Review Letters</em>{language === "en" ? "." : " 在线发表。"}
+                </p>
+              </li>
+              <li>
+                <time dateTime="2025-10-09">2025.10.09</time>
+                <p>
+                  {language === "en" ? "Our paper “" : "我们的论文《"}
+                  <a href={temporaryReset.href} target="_blank" rel="noreferrer">{temporaryReset.title}</a>
+                  {language === "en" ? "” appeared in " : "》已在 "}
+                  <em>Physical Review Letters</em>{language === "en" ? "." : " 发表。"}
+                </p>
+              </li>
+            </ul>
+          </section>
 
           <section className="selected-section page-shell">
             <div className="section-heading">
@@ -860,10 +855,10 @@ export default function Home() {
             <div className="page-title-aside">
               <p>{t.cvLead}</p>
               <div className="cv-actions">
-                <a className="download-button" href="./cv/Ruicheng_Bao_CV.pdf" target="_blank" rel="noopener noreferrer">
+                <a className="download-button" href={`./cv/Ruicheng_Bao_CV.pdf?v=${cvRevision}`} target="_blank" rel="noopener noreferrer">
                   {t.downloadPdf} <span aria-hidden="true">↓</span>
                 </a>
-                <a className="source-link" href="./cv/Ruicheng_Bao_CV.tex" download>
+                <a className="source-link" href={`./cv/Ruicheng_Bao_CV.tex?v=${cvRevision}`} download>
                   {t.downloadTex}
                 </a>
               </div>
