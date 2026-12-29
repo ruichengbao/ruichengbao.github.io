@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Seminars from "./Seminars";
 
 type Language = "en" | "zh";
@@ -9,6 +9,7 @@ type LocalizedText = { en: string; zh: string };
 const cvRevision = "20261203";
 
 type Publication = {
+  slug?: string;
   year: string;
   title: string;
   authors: string;
@@ -16,7 +17,35 @@ type Publication = {
   href: string;
   note?: string;
   image?: string;
+  imageAlt?: LocalizedText;
+  imageCaption?: ReactNode;
   summary?: LocalizedText;
+};
+
+const activeCooling: Publication = {
+  slug: "active-cooling",
+  year: "2026",
+  title: "Nonlinearity-induced active cooling",
+  authors: "Ruicheng Bao*, Yijia Cheng*, Jing-Bo Zeng, Mengkai Feng* & Zhonghuai Hou*",
+  venue: "arXiv:2612.41444",
+  href: "https://arxiv.org/abs/2612.41444",
+  note: "Preprint",
+  image: "./images/active-cooling.webp",
+  imageAlt: {
+    en: "Hot active particles (orange) cool a probe (blue) below the temperature of the surrounding solvent.",
+    zh: "橙色的活性粒子比溶剂更热，却能将蓝色探针冷却到溶剂温度以下。",
+  },
+  imageCaption: (
+    <span className="temperature-order">
+      <span><i>T</i><sub>probe</sub></span>
+      {" < "}<i>T</i><sub>solvent</sub>{" < "}
+      <span><i>T</i><sub>active</sub></span>
+    </span>
+  ),
+  summary: {
+    en: "Active matter is usually seen as a heat source. We show that a single active particle can act as a refrigerator: although hotter than the solvent, it can keep a probe below the solvent temperature without feedback. This cooling relies on nonlinear interactions and persists when swimmers have inertia or interact with one another. In follow-up work, we find that it also survives hydrodynamic interactions.",
+    zh: "活性物质通常被视为热源。我们发现，单个活性粒子就能充当制冷机：它自身的有效温度高于溶剂，却能让与它接触的探针持续保持在溶剂温度以下，无需任何反馈控制。这一机制依赖非线性相互作用，在活性粒子具有惯性或彼此相互作用时依然有效。后续研究表明，考虑流体动力学相互作用后，仍能实现制冷。",
+  },
 };
 
 const firstPassageControlBudget: Publication = {
@@ -253,6 +282,7 @@ const CPL_response: Publication = {
 
 
 const selectedIndependent = [
+  activeCooling,
   exactFirstPassageResponse,
   entanglementMpemba,
   firstPassageControlBudget,
@@ -265,6 +295,7 @@ const selectedIndependent = [
 const selectedSupervised = [measuringIrreversibility, temporaryReset, timescaleTradeoff, maxwellDemon];
 
 const independentPublications = [
+  activeCooling,
   nonlinearResponse,
   exactFirstPassageResponse,
   underdampedFRR,
@@ -460,7 +491,7 @@ const copy = {
     service: "Academic activities",
     serviceText: "Referee for Phys. Rev. Lett., Phys. Rev. A, Phys. Rev. B, Phys. Rev. Research, Phys. Rev. E, J. Math. Phys., Physica A, Chaos, and Physics Open; Teaching assistance in statistical mechanics and physical chemistry.",
     contact: "Contact",
-    lastUpdated: "Last updated December 3, 2026",
+    lastUpdated: "Last updated December 30, 2026",
     language: "中文",
   },
   zh: {
@@ -520,7 +551,7 @@ const copy = {
     service: "学术活动",
     serviceText: "PRL, PRA, PRB, PRR, PRE, J. Math. Phys., Physica A, Chaos,等期刊的审稿人; \n统计力学与物理化学课程助教。",
     contact: "联系方式",
-    lastUpdated: "最后更新于 2026 年 12 月 3 日",
+    lastUpdated: "最后更新于 2026 年 12 月 30 日",
     language: "EN",
   },
 } as const;
@@ -543,7 +574,7 @@ function PublicationList({
   return (
     <ol className={`publication-list${compact ? " compact" : ""}`}>
       {items.map((publication) => (
-        <li key={`${publication.year}-${publication.title}`} className="publication-item">
+        <li key={`${publication.year}-${publication.title}`} id={showSummary ? publication.slug : undefined} className="publication-item">
           <span className="publication-year">{publication.year}</span>
           <div>
             <a href={publication.href} target="_blank" rel="noreferrer" className="publication-title">
@@ -555,25 +586,25 @@ function PublicationList({
               {publication.note ? <span> · {publication.note}</span> : null}
             </p>
             {showSummary && publication.summary ? (
-            publication.image ? (
-              <div className="publication-summary-with-image">
-                <img
-                  className="publication-summary-image"
-                  src={publication.image}
-                  alt={publication.title}
-                  loading="lazy"
-                />
-          
-                <p className="publication-summary">
-                  {publication.summary[language]}
-                </p>
-              </div>
-            ) : (
-              <p className="publication-summary">
-                {publication.summary[language]}
-              </p>
-            )
-          ) : null}
+              publication.image ? (
+                <div className="publication-summary-with-image">
+                  <figure className="publication-figure">
+                    <a href={publication.image} target="_blank" rel="noreferrer">
+                      <img
+                        className="publication-summary-image"
+                        src={publication.image}
+                        alt={publication.imageAlt?.[language] ?? publication.title}
+                        loading="lazy"
+                      />
+                    </a>
+                    {publication.imageCaption && <figcaption>{publication.imageCaption}</figcaption>}
+                  </figure>
+                  <p className="publication-summary">{publication.summary[language]}</p>
+                </div>
+              ) : (
+                <p className="publication-summary">{publication.summary[language]}</p>
+              )
+            ) : null}
           </div>
         </li>
       ))}
@@ -620,6 +651,12 @@ export default function Home() {
       window.removeEventListener("hashchange", syncLocation);
     };
   }, []);
+
+  useEffect(() => {
+    if (view === "about" && window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    }
+  }, [view]);
 
   useEffect(() => {
     document.documentElement.lang = language === "en" ? "en" : "zh-CN";
@@ -719,6 +756,14 @@ export default function Home() {
           <section id="news" className="news-section page-shell" aria-labelledby="news-heading">
             <p id="news-heading" className="news-label">{language === "en" ? "News" : "动态"}</p>
             <ul className="news-list">
+              <li>
+                <time dateTime="2026-12-25">2026.12.25</time>
+                <p>
+                  {language === "en" ? "Our preprint “" : "我们的预印本《"}
+                  <a href={activeCooling.href} target="_blank" rel="noreferrer">{activeCooling.title}</a>
+                  {language === "en" ? "” is now available on arXiv." : "》已在 arXiv 公开。"}
+                </p>
+              </li>
               <li>
                 <time dateTime="2026-12-03">2026.12.03</time>
                 <p>

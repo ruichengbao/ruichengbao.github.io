@@ -334,6 +334,7 @@ a {
   grid-template-columns: 58px minmax(0, 1fr);
   gap: 18px;
   padding: 0 0 32px;
+  scroll-margin-top: 115px;
 }
 
 .publication-item + .publication-item {
@@ -977,6 +978,27 @@ p.event-title {
   margin: 0;
   max-width: none;
 }
+
+.publication-figure {
+  margin: 0;
+  max-width: 280px;
+  text-align: center;
+}
+
+.publication-figure a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.temperature-order {
+  display: inline-block;
+  margin-top: 7px;
+  font: 17px/1.25 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+}
+
+.temperature-order span:first-child { color: #13528d; }
+.temperature-order span:last-child { color: #ad3a18; }
 
 .publication-summary-image {
   display: block;
