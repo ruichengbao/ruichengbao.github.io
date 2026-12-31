@@ -6,7 +6,7 @@ import Seminars from "./Seminars";
 type Language = "en" | "zh";
 type View = "about" | "publications" | "talks" | "seminars" | "cv";
 type LocalizedText = { en: string; zh: string };
-const cvRevision = "20261203";
+const cvRevision = { pdf: "20261203", tex: "20261231" };
 
 type Publication = {
   slug?: string;
@@ -134,11 +134,12 @@ const initialStateTypicality: Publication = {
 };
 
 const nonlinearResponse: Publication = {
-  year: "2026",
+  slug: "nonlinear-response",
+  year: "2027",
   title: "Predicting nonlinear response to strong perturbations in nonequilibrium kinetic schemes",
   authors: "Ruicheng Bao* & Shiling Liang*",
-  venue: "PNAS, in press",
-  href: "https://arxiv.org/abs/2412.19602",
+  venue: "PNAS 124(1), e2621824124",
+  href: "https://doi.org/10.1073/pnas.2621824124",
   summary: {
     en: "We develop an exact nonlinear response theory for nonequilibrium steady states under finite perturbations. A first-passage connection turns nonlinear response into a scaled linear response and yields universal amplitude and signal-to-noise bounds.",
     zh: "我们建立了适用于有限扰动下非平衡稳态的精确非线性响应理论。通过首达时间的联系，非线性响应可被写成线性响应的缩放形式，并自然导出普适的响应幅度与信噪比界限。",
@@ -282,6 +283,7 @@ const CPL_response: Publication = {
 
 
 const selectedIndependent = [
+  nonlinearResponse,
   activeCooling,
   exactFirstPassageResponse,
   entanglementMpemba,
@@ -290,13 +292,12 @@ const selectedIndependent = [
   optimalControl,
   initialStateTypicality,
   hierarchicalTimeArrow,
-  nonlinearResponse,
 ];
 const selectedSupervised = [measuringIrreversibility, temporaryReset, timescaleTradeoff, maxwellDemon];
 
 const independentPublications = [
-  activeCooling,
   nonlinearResponse,
+  activeCooling,
   exactFirstPassageResponse,
   underdampedFRR,
   CPL_response,
@@ -491,7 +492,7 @@ const copy = {
     service: "Academic activities",
     serviceText: "Referee for Phys. Rev. Lett., Phys. Rev. A, Phys. Rev. B, Phys. Rev. Research, Phys. Rev. E, J. Math. Phys., Physica A, Chaos, and Physics Open; Teaching assistance in statistical mechanics and physical chemistry.",
     contact: "Contact",
-    lastUpdated: "Last updated December 30, 2026",
+    lastUpdated: "Last updated December 31, 2026",
     language: "中文",
   },
   zh: {
@@ -551,7 +552,7 @@ const copy = {
     service: "学术活动",
     serviceText: "PRL, PRA, PRB, PRR, PRE, J. Math. Phys., Physica A, Chaos,等期刊的审稿人; \n统计力学与物理化学课程助教。",
     contact: "联系方式",
-    lastUpdated: "最后更新于 2026 年 12 月 30 日",
+    lastUpdated: "最后更新于 2026 年 12 月 31 日",
     language: "EN",
   },
 } as const;
@@ -757,20 +758,20 @@ export default function Home() {
             <p id="news-heading" className="news-label">{language === "en" ? "News" : "动态"}</p>
             <ul className="news-list">
               <li>
+                <time dateTime="2026-12-30">2026.12.30</time>
+                <p>
+                  {language === "en" ? "Our paper “" : "我们的论文《"}
+                  <a href={nonlinearResponse.href} target="_blank" rel="noreferrer">{nonlinearResponse.title}</a>
+                  {language === "en" ? "” is now online in " : "》已在 "}
+                  <em>PNAS</em>{language === "en" ? "." : " 正式在线发表。"}
+                </p>
+              </li>
+              <li>
                 <time dateTime="2026-12-25">2026.12.25</time>
                 <p>
                   {language === "en" ? "Our preprint “" : "我们的预印本《"}
                   <a href={activeCooling.href} target="_blank" rel="noreferrer">{activeCooling.title}</a>
                   {language === "en" ? "” is now available on arXiv." : "》已在 arXiv 公开。"}
-                </p>
-              </li>
-              <li>
-                <time dateTime="2026-12-03">2026.12.03</time>
-                <p>
-                  {language === "en" ? "Our paper “" : "我们的论文《"}
-                  <a href={nonlinearResponse.href} target="_blank" rel="noreferrer">{nonlinearResponse.title}</a>
-                  {language === "en" ? "” has been accepted for publication in " : "》已被 "}
-                  <em>PNAS</em>{language === "en" ? "." : " 正式接收。"}
                 </p>
               </li>
               <li>
@@ -900,10 +901,10 @@ export default function Home() {
             <div className="page-title-aside">
               <p>{t.cvLead}</p>
               <div className="cv-actions">
-                <a className="download-button" href={`./cv/Ruicheng_Bao_CV.pdf?v=${cvRevision}`} target="_blank" rel="noopener noreferrer">
+                <a className="download-button" href={`./cv/Ruicheng_Bao_CV.pdf?v=${cvRevision.pdf}`} target="_blank" rel="noopener noreferrer">
                   {t.downloadPdf} <span aria-hidden="true">↓</span>
                 </a>
-                <a className="source-link" href={`./cv/Ruicheng_Bao_CV.tex?v=${cvRevision}`} download>
+                <a className="source-link" href={`./cv/Ruicheng_Bao_CV.tex?v=${cvRevision.tex}`} download>
                   {t.downloadTex}
                 </a>
               </div>
